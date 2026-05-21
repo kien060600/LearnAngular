@@ -1,0 +1,16 @@
+<div class="toast-container">
+  @for (n of notifications(); track n.id) {
+    <div class="toast" [class]="'toast--' + n.type">
+      <span class="toast__icon">
+        @switch (n.type) {
+          @case ('success') { ✓ }
+          @case ('error')   { ✕ }
+          @case ('warning') { ⚠ }
+          @default          { ℹ }
+        }
+      </span>
+      <span class="toast__message">{{ n.message }}</span>
+      <button class="toast__close" (click)="dismiss(n.id)">×</button>
+    </div>
+  }
+</div>

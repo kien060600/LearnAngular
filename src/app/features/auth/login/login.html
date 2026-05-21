@@ -1,0 +1,47 @@
+<div class="login-page">
+  <div class="login-card">
+    <h1>Đăng nhập</h1>
+    <p class="subtitle">Quản lý công việc của bạn</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <!-- Email -->
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="email@demo.com" />
+      @if (email.touched && email.invalid) {
+        <small class="error">
+          @if (email.errors?.['required']) { Vui lòng nhập email }
+          @else if (email.errors?.['email']) { Email không hợp lệ }
+        </small>
+      }
+
+      <!-- Mật khẩu -->
+      <label>Mật khẩu</label>
+      <input type="password" formControlName="password" placeholder="••••••" />
+      @if (password.touched && password.invalid) {
+        <small class="error">
+          @if (password.errors?.['required']) { Vui lòng nhập mật khẩu }
+          @else if (password.errors?.['minlength']) { Mật khẩu tối thiểu 6 ký tự }
+        </small>
+      }
+
+      <button type="submit" class="btn-primary" [disabled]="loading()">
+        {{ loading() ? 'Đang xử lý...' : 'Đăng nhập' }}
+      </button>
+    </form>
+
+    <div class="divider"><span>hoặc</span></div>
+
+    <!-- OAuth2 giả lập -->
+    <button class="btn-google" (click)="onGoogleLogin()" [disabled]="loading()">
+      <span class="g-icon">G</span> Đăng nhập với Google
+    </button>
+
+    <div class="demo-box">
+      <p>Tài khoản dùng thử:</p>
+      <div class="demo-buttons">
+        <button type="button" (click)="fillDemo('admin')">👑 Admin</button>
+        <button type="button" (click)="fillDemo('user')">👤 User</button>
+      </div>
+    </div>
+  </div>
+</div>

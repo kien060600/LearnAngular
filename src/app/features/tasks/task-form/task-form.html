@@ -1,0 +1,27 @@
+<form class="task-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h3>{{ heading() }}</h3>
+
+  <label>Tiêu đề</label>
+  <input type="text" formControlName="title" placeholder="Nhập tiêu đề công việc" />
+  @if (title.touched && title.invalid) {
+    <small class="error">
+      @if (title.errors?.['required']) { Vui lòng nhập tiêu đề }
+      @else if (title.errors?.['minlength']) { Tiêu đề tối thiểu 3 ký tự }
+    </small>
+  }
+
+  <label>Mô tả</label>
+  <textarea formControlName="description" rows="2" placeholder="Mô tả (tùy chọn)"></textarea>
+
+  <label>Trạng thái</label>
+  <select formControlName="status">
+    <option value="todo">Cần làm</option>
+    <option value="in-progress">Đang làm</option>
+    <option value="done">Hoàn thành</option>
+  </select>
+
+  <div class="task-form__actions">
+    <button type="button" class="btn-cancel" (click)="cancel.emit()">Hủy</button>
+    <button type="submit" class="btn-save">Lưu</button>
+  </div>
+</form>

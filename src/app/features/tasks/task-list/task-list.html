@@ -1,0 +1,51 @@
+<div class="page">
+  <header class="page__header">
+    <h1>{{ pageTitle() }}</h1>
+    <button class="btn-add" (click)="openCreate()">+ Thêm công việc</button>
+  </header>
+
+  <!-- Form tạo/sửa (component con) hiện trong lớp phủ -->
+  @if (showForm()) {
+    <div class="overlay" (click)="closeForm()">
+      <div class="overlay__content" (click)="$event.stopPropagation()">
+        <app-task-form
+          [editing]="editingTask()"
+          (save)="onSave($event)"
+          (cancel)="closeForm()"
+        ></app-task-form>
+      </div>
+    </div>
+  }
+
+  <!-- Trạng thái tải -->
+  @if (loading()) {
+    <p class="muted">Đang tải...</p>
+  } @else if (tasks().length === 0) {
+    <p class="muted">Chưa có công việc nào. Hãy thêm mới!</p>
+  } @else {
+    <div class="task-grid">
+      @for (task of tasks(); track task.id) {
+        <div class="task-card" [class]="'status-' + task.status">
+          <div class="task-card__top">
+            <span class="badge">{{ STATUS_LABELS[task.status] }}</span>
+            @if (isAdmin()) {
+              <span class="owner">👤 {{ task.ownerName }}</span>
+            }
+          </div>
+
+          <h3>{{ task.title }}</h3>
+          <p class="desc">{{ task.description || 'Không có mô tả' }}</p>
+          <p class="date">📅 {{ task.createdAt }}</p>
+
+          <!-- Nút sửa/xóa chỉ hiện nếu có quyền (phân quyền giao diện) -->
+          @if (canEdit(task)) {
+            <div class="task-card__actions">
+              <button class="btn-edit" (click)="openEdit(task)">Sửa</button>
+              <button class="btn-delete" (click)="deleteTask(task)">Xóa</button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,17 @@
+<div class="hero">
+  <h1>📋 TaskApp</h1>
+  <p>Ứng dụng quản lý công việc đơn giản — minh họa đăng nhập, OAuth2, phân quyền và thông báo.</p>
+
+  @if (isLoggedIn()) {
+    <a routerLink="/tasks" class="cta">Vào danh sách công việc →</a>
+  } @else {
+    <a routerLink="/login" class="cta">Đăng nhập để bắt đầu →</a>
+  }
+
+  <div class="features">
+    <div class="feature"><span>🔐</span><h3>Đăng nhập & OAuth2</h3><p>Email/mật khẩu hoặc Google (giả lập).</p></div>
+    <div class="feature"><span>👥</span><h3>Phân quyền</h3><p>Admin quản lý tất cả, user quản lý việc của mình.</p></div>
+    <div class="feature"><span>🔔</span><h3>Thông báo</h3><p>Toast phản hồi mọi thao tác.</p></div>
+    <div class="feature"><span>🛡️</span><h3>Route Guards</h3><p>Bảo vệ các trang cần quyền truy cập.</p></div>
+  </div>
+</div>

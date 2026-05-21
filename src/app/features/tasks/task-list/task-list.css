@@ -1,0 +1,90 @@
+.page { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+
+.page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.page__header h1 { margin: 0; font-size: 1.4rem; }
+
+.btn-add {
+  padding: 0.55rem 1rem;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.btn-add:hover { background: #2563eb; }
+
+.muted { color: #94a3b8; text-align: center; padding: 2rem; }
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.task-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #94a3b8;
+}
+.task-card.status-todo { border-left-color: #94a3b8; }
+.task-card.status-in-progress { border-left-color: #f59e0b; }
+.task-card.status-done { border-left-color: #16a34a; }
+
+.task-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.badge {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 10px;
+  background: #e2e8f0;
+  color: #334155;
+}
+.owner { font-size: 0.75rem; color: #64748b; }
+
+.task-card h3 { margin: 0.25rem 0; font-size: 1.05rem; }
+.desc { color: #475569; font-size: 0.88rem; margin: 0.25rem 0; }
+.date { color: #94a3b8; font-size: 0.78rem; margin: 0.5rem 0; }
+
+.task-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.btn-edit, .btn-delete {
+  flex: 1;
+  padding: 0.4rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+.btn-edit { background: #eff6ff; color: #2563eb; }
+.btn-edit:hover { background: #dbeafe; }
+.btn-delete { background: #fef2f2; color: #dc2626; }
+.btn-delete:hover { background: #fee2e2; }
+
+/* Lớp phủ chứa form */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 5rem;
+  z-index: 500;
+}
+.overlay__content { width: 100%; max-width: 420px; }

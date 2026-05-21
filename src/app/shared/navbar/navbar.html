@@ -1,0 +1,31 @@
+<nav class="navbar">
+  <a routerLink="/" class="navbar__brand">📋 TaskApp</a>
+
+  <div class="navbar__links">
+    @if (isLoggedIn()) {
+      <a routerLink="/tasks" routerLinkActive="active">Công việc</a>
+
+      <!-- Link Admin chỉ hiện với vai trò admin (phân quyền giao diện) -->
+      @if (isAdmin()) {
+        <a routerLink="/admin" routerLinkActive="active">Quản trị</a>
+      }
+    }
+  </div>
+
+  <div class="navbar__user">
+    @if (isLoggedIn()) {
+      @if (user()!.avatarUrl) {
+        <img [src]="user()!.avatarUrl" class="navbar__avatar" alt="avatar" />
+      }
+      <span class="navbar__name">
+        {{ user()!.name }}
+        <span class="navbar__role" [class.navbar__role--admin]="isAdmin()">
+          {{ isAdmin() ? 'Admin' : 'User' }}
+        </span>
+      </span>
+      <button class="btn-logout" (click)="logout()">Đăng xuất</button>
+    } @else {
+      <a routerLink="/login" class="btn-login">Đăng nhập</a>
+    }
+  </div>
+</nav>
